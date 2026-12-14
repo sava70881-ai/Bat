@@ -15,7 +15,8 @@ jobs:
       - name: Generate Android project automatically
         run: |
           mkdir -p app/src/main/java/com/aiarena/battleground app/src/main/assets
-
+          echo "android.useAndroidX=true" > gradle.properties
+          
           if [ -f "index.html" ]; then
             cp index.html app/src/main/assets/index.html
           elif [ ! -f "app/src/main/assets/index.html" ]; then
