@@ -1,0 +1,30 @@
+; Engine configuration file.
+; Native Godot 4.7 3D Application — AI Battleground 3D
+
+config_version=5
+
+[application]
+
+config/name="AI Battleground 3D"
+config/description="3D арена сражений нейросетей на Godot 4"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=6
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.067, 0.075, 0.098, 1)
