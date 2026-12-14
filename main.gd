@@ -875,8 +875,7 @@ func _update_meta_label() -> void:
 
 
 func _log(bbcode: String) -> void:
-	log_box.append_text("
-" + bbcode)
+	log_box.append_text("\n" + bbcode)
 
 
 # ============================================================
@@ -928,8 +927,7 @@ func _ask_fighter(fighter: Dictionary, prompt_data: Dictionary, token: int) -> D
 		return GameLogic.bot_decision(match_state, fighter)
 
 	var p_info: Dictionary = personas.get(str(fighter["id"]), {"prompt": "Играй умно и на победу."})
-	var sys_p: String = str(p_info["prompt"]) + "
-ВАЖНО: Отвечай СТРОГО одним JSON-объектом без markdown и лишнего текста."
+	var sys_p: String = str(p_info["prompt"]) + "\nВАЖНО: Отвечай СТРОГО одним JSON-объектом без markdown и лишнего текста."
 	var res: Dictionary = await llm.call_chat(app_state["api"], fighter, sys_p, str(prompt_data["prompt"]), 220, 0.82)
 	if not is_instance_valid(self) or token != _run_token:
 		return {}
@@ -955,7 +953,7 @@ func _draft_persona(fighter: Dictionary, game_name: String, token: int) -> Dicti
 		app_state["api"],
 		fighter,
 		"Ты участник 3D-арены нейросетей. Придумай себе яркий характер перед боем.",
-		"Игра: %s. Твоё имя: %s. Ответь СТРОГО JSON: {"title":"титул 2 слова","style":"тактика в 1 предложении","catchphrase":"коронная фраза"}" % [game_name, str(fighter["name"])],
+		"Игра: %s. Твоё имя: %s. Ответь СТРОГО JSON: {\"title\":\"титул 2 слова\",\"style\":\"тактика в 1 предложении\",\"catchphrase\":\"коронная фраза\"}" % [game_name, str(fighter["name"])],
 		150,
 		0.95
 	)

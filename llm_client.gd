@@ -226,8 +226,7 @@ static func parse_action_json(raw_text: String, legal_actions: Array, fallback_a
 	# Strip markdown fences
 	var cleaned: String = text
 	if cleaned.begins_with("```"):
-		var first_nl: int = cleaned.find("
-")
+		var first_nl: int = cleaned.find("\n")
 		if first_nl != -1:
 			cleaned = cleaned.substr(first_nl + 1)
 		if cleaned.ends_with("```"):
@@ -261,12 +260,9 @@ static func parse_action_json(raw_text: String, legal_actions: Array, fallback_a
 			"action": act,
 			"target": str(obj.get("target", "")).strip_edges(),
 			"item": str(obj.get("item", "")).strip_edges().to_lower(),
-			"thought": str(obj.get("thought", "")).replace("
-", " ").strip_edges().left(120),
-			"talk": str(obj.get("talk", "")).replace("
-", " ").strip_edges().left(100),
-			"message": str(obj.get("message", obj.get("diplomacy", ""))).replace("
-", " ").strip_edges().left(110),
+			"thought": str(obj.get("thought", "")).replace("\n", " ").strip_edges().left(120),
+			"talk": str(obj.get("talk", "")).replace("\n", " ").strip_edges().left(100),
+			"message": str(obj.get("message", obj.get("diplomacy", ""))).replace("\n", " ").strip_edges().left(110),
 		}
 
 	# Tier 3 fallback: keyword match
@@ -282,7 +278,6 @@ static func parse_action_json(raw_text: String, legal_actions: Array, fallback_a
 		"target": "",
 		"item": "",
 		"thought": "Извлечено из свободного текста ИИ",
-		"talk": text.replace("{", "").replace("}", "").replace(""", "").replace("
-", " ").strip_edges().left(85),
+		"talk": text.replace("{", "").replace("}", "").replace("\"", "").replace("\n", " ").strip_edges().left(85),
 		"message": "",
 	}

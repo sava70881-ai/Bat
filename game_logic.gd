@@ -273,7 +273,7 @@ static func build_prompt(state: Dictionary, me: Dictionary, memory_text: String)
 			return _prompt_mafia(state, me, memory_text)
 		"royale":
 			return _prompt_royale(state, me, memory_text)
-	return {"legal": ["wait"], "prompt": "Верни {"action":"wait"}"}
+	return {"legal": ["wait"], "prompt": "Верни {\"action\":\"wait\"}"}
 
 
 static func _prompt_boxing(state: Dictionary, me: Dictionary, mem: String) -> Dictionary:
@@ -294,7 +294,7 @@ static func _prompt_boxing(state: Dictionary, me: Dictionary, mem: String) -> Di
 Доступные действия: %s.
 Правила: jab(12ур,-10ст), heavy(24ур,-26ст), uppercut(32ур,-36ст), block(-72%%ур), dodge(уклон от heavy/uppercut + контратака 14ур), taunt(+35%% ярости), rest(+30ст,+6HP).
 Ответь СТРОГО одним JSON:
-{"thought":"мысль","action":"%s","talk":"короткая дерзкая фраза"}" % [
+{\"thought\":\"мысль\",\"action\":\"%s\",\"talk\":\"короткая дерзкая фраза\"}" % [
 		int(state["round"]), str(me["name"]), int(me["hp"]), int(me["stamina"]), int(me["rage"]),
 		str(enemy["name"]), int(enemy["hp"]), int(enemy["stamina"]), str(enemy["last_action"]),
 		mem, ", ".join(legal), str(legal[0])
@@ -334,7 +334,7 @@ static func _prompt_war(state: Dictionary, me: Dictionary, mem: String) -> Dicti
 Память: %s
 Действия: %s (для attack/raid укажи target = id врага).
 Ответь СТРОГО JSON:
-{"thought":"план","action":"%s","target":"%s","message":"реплика в дипломатический чат","talk":"приказ"}" % [
+{\"thought\":\"план\",\"action\":\"%s\",\"target\":\"%s\",\"message\":\"реплика в дипломатический чат\",\"talk\":\"приказ\"}" % [
 		int(state["round"]), str(me["name"]), str(me["id"]), str(me["role"]),
 		int(me["gold"]), int(me["troops"]), int(me["sectors"]),
 		"
@@ -370,7 +370,7 @@ static func _prompt_buckshot(state: Dictionary, me: Dictionary, mem: String) -> 
 Память: %s
 Действия: shoot_enemy (укажи target), shoot_self (холостой = доп. ход!), use_item (укажи item из твоих).
 Ответь СТРОГО JSON:
-{"thought":"расчёт","action":"shoot_enemy","target":"%s","item":"%s","talk":"фраза за столом"}" % [
+{\"thought\":\"расчёт\",\"action\":\"shoot_enemy\",\"target\":\"%s\",\"item\":\"%s\",\"talk\":\"фраза за столом\"}" % [
 		int(state["round"]), str(me["name"]), int(me["hp"]), int(me["max_hp"]),
 		", ".join(items), ", ".join(enemies), live_cnt, blank_cnt,
 		"ДА" if bool(state["sawed_off"]) else "нет", known_txt, mem,
@@ -402,7 +402,7 @@ static func _prompt_mafia(state: Dictionary, me: Dictionary, mem: String) -> Dic
 Память: %s
 Выступи с речью и проголосуй (action: vote + target id, или abstain).
 Ответь СТРОГО JSON:
-{"thought":"мысль","action":"vote","target":"%s","talk":"твоя речь за столом"}" % [
+{\"thought\":\"мысль\",\"action\":\"vote\",\"target\":\"%s\",\"talk\":\"твоя речь за столом\"}" % [
 			int(state["round"]), str(me["name"]), str(me["id"]), str(me["role"]).to_upper(),
 			("Проверки: " + "; ".join(chk)) if chk.size() > 0 else "",
 			", ".join(alive_list), recent, mem, first_other
@@ -423,7 +423,7 @@ static func _prompt_mafia(state: Dictionary, me: Dictionary, mem: String) -> Dic
 		task = "Выбери кого проверить (action: inspect, target: id)."
 	var pn: String = "БУНКЕР/МАФИЯ — Ночь %d. Твоя роль: %s. Живые: %s. %s
 Ответь СТРОГО JSON:
-{"thought":"выбор","action":"%s","target":"%s","talk":"..."}" % [
+{\"thought\":\"выбор\",\"action\":\"%s\",\"target\":\"%s\",\"talk\":\"...\"}" % [
 		int(state["round"]), role.to_upper(), ", ".join(alive_list), task, act, first_other
 	]
 	return {"legal": [act], "prompt": pn}
@@ -449,7 +449,7 @@ static func _prompt_royale(state: Dictionary, me: Dictionary, mem: String) -> Di
 Память: %s
 Действия: %s (для shoot укажи target).
 Ответь СТРОГО JSON:
-{"thought":"тактика","action":"%s","target":"%s","talk":"фраза по рации"}" % [
+{\"thought\":\"тактика\",\"action\":\"%s\",\"target\":\"%s\",\"talk\":\"фраза по рации\"}" % [
 		int(state["round"]), float(state["zone_radius"]), str(me["name"]), str(me["role"]),
 		int(me["hp"]), int(me["armor"]), int(me["weapon_dmg"]), int(me["medkits"]), dist,
 		"В ШТОРМЕ -18HP!" if in_storm else "в зоне",

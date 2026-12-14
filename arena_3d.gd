@@ -350,8 +350,7 @@ func set_fighter_bubble(fid: String, talk: String, thought: String, badge: Strin
 		lines.append("«%s»" % talk)
 	if show_thoughts and not thought.is_empty():
 		lines.append("(%s)" % thought)
-	lbl.text = "
-".join(lines)
+	lbl.text = "\n".join(lines)
 	r["talk_ttl"] = 5.5
 
 
